@@ -18,9 +18,10 @@
 # include <signal.h>
 # include <stdlib.h>
 
-typedef struct {
-int value;
-int bit_count;
-} t_server ;
+typedef struct t_server
+{
+	int	value;
+	int	bit_count;
+}	t_server;
 
 #endif

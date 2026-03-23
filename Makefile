@@ -3,9 +3,9 @@ CFLAGS = -Werror -Wextra -Wall -g3
 LIBFTDIR = libft
 
 #serveur
-SRCS_S = serveur.c
+SRCS_S = server.c
 OBJS_S = $(SRCS_S:.c=.o)
-NAME_S = serveur
+NAME_S = server
 
 #client
 SRCS_C = client.c

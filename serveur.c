@@ -12,49 +12,50 @@
 
 #include "minitalk.h"
 
-static t_server g_server;
+static t_server	g_server;
 
-void    handler(int sig, siginfo_t *info, void *context)
+void	handler(int sig, siginfo_t *info, void *context)
 {
-    (void)context;
-    pid_t   client_pid;
-    int bit;
+	(void)context;
+	int		bit;
+	pid_t	client_pid;
 
-    client_pid = info->si_pid;
-    if (sig == SIGUSR1)
-        bit = 0;
-    else if (sig == SIGUSR2)
-        bit = 1;
-    g_server.value = g_server.value * 2 + bit;
-    g_server.bit_count++;
-    if (g_server.bit_count == 8)
-    {
-        if (g_server.value == '\0')
-        {
-            write(1, "\n", 1);
-            kill(client_pid, SIGUSR1);
-        }
-        else
-            write(1, &g_server.value, 1);
-        g_server.value = 0;
-        g_server.bit_count = 0;
-    }
+	bit = 0;
+	client_pid = info->si_pid;
+	if (sig == SIGUSR1)
+		bit = 0;
+	else if (sig == SIGUSR2)
+		bit = 1;
+	g_server.value = g_server.value * 2 + bit;
+	g_server.bit_count++;
+	if (g_server.bit_count == 8)
+	{
+		if (g_server.value == '\0')
+		{
+			write(1, "\n", 1);
+			kill(client_pid, SIGUSR1);
+		}
+		else
+			write(1, &g_server.value, 1);
+		g_server.value = 0;
+		g_server.bit_count = 0;
+	}
 }
 
-int main(void)
+int	main(void)
 {
-    struct  sigaction sa;
-    pid_t   pid;
+	struct sigaction	sa;
+	pid_t				pid;
 
-    pid = getpid();
-    sa.sa_sigaction = &handler;
-    sa.sa_flags = SA_SIGINFO;
-    sigemptyset(&sa.sa_mask);
-    ft_printf("Server PID: %d", pid);
-    sigaction(SIGUSR1, &sa, NULL);
-    sigaction(SIGUSR2, &sa, NULL);
-    write(1, "\n", 1);
-    while (1)
-        pause();
-    return (0);
+	pid = getpid();
+	sa.sa_sigaction = &handler;
+	sa.sa_flags = SA_SIGINFO;
+	sigemptyset(&sa.sa_mask);
+	ft_printf("Server PID: %d", pid);
+	sigaction(SIGUSR1, &sa, NULL);
+	sigaction(SIGUSR2, &sa, NULL);
+	write(1, "\n", 1);
+	while (1)
+		pause();
+	return (0);
 }

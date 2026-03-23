@@ -43,7 +43,6 @@ int		print_u(unsigned int n);
 int		printnb(int n);
 int		putstr_printf(char *s);
 
-
 void	*ft_memchr(const void *s, int c, size_t n);
 void	ft_bzero(void *s, size_t n);
 void	*ft_memcpy(void *dest, const void *src, size_t n);
