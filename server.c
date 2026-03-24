@@ -28,13 +28,11 @@ void	handler(int sig, siginfo_t *info, void *context)
 		bit = 1;
 	g_server.value = g_server.value * 2 + bit;
 	g_server.bit_count++;
+	kill(client_pid, SIGUSR2);
 	if (g_server.bit_count == 8)
 	{
 		if (g_server.value == '\0')
-		{
 			write(1, "\n", 1);
-			kill(client_pid, SIGUSR1);
-		}
 		else
 			write(1, &g_server.value, 1);
 		g_server.value = 0;
@@ -49,9 +47,11 @@ int	main(void)
 
 	pid = getpid();
 	sa.sa_sigaction = &handler;
-	sa.sa_flags = SA_SIGINFO;
+	sa.sa_flags = SA_SIGINFO | SA_RESTART | SA_NODEFER;
 	sigemptyset(&sa.sa_mask);
 	ft_printf("Server PID: %d", pid);
+	sigaddset(&sa.sa_mask, SIGUSR1);    // ← bloque SIGUSR1 pendant le handler
+    sigaddset(&sa.sa_mask, SIGUSR2);
 	sigaction(SIGUSR1, &sa, NULL);
 	sigaction(SIGUSR2, &sa, NULL);
 	write(1, "\n", 1);
